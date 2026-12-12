@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Utility Monitoring System - PT Kobe Boga Utama">
+  <title>Utility Monitoring System | Kobe Boga Utama</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark">U</div>
+        <div class="brand-copy">
+          <strong>UTILITY MONITORING</strong>
+          <span>PT KOBE BOGA UTAMA</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi utama">
+        <div class="nav-section">
+          <span class="nav-section-label">Overview</span>
+          <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span>Dashboard Utama</button>
+          <button class="nav-link" data-page="performance"><span class="nav-icon">⌁</span>Utility Performance</button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Equipment Monitoring</span>
+          <button class="nav-link" data-page="compressor"><span class="nav-icon">◉</span>Compressor</button>
+          <button class="nav-link" data-page="n2"><span class="nav-icon">◉</span>N2 Generator</button>
+          <button class="nav-link" data-page="boiler"><span class="nav-icon">◉</span>Boiler</button>
+          <button class="nav-link" data-page="wtp"><span class="nav-icon">◉</span>WTP</button>
+          <button class="nav-link" data-page="lvmdp"><span class="nav-icon">◉</span>LVMDP</button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Resource Monitoring</span>
+          <button class="nav-link" data-page="energy"><span class="nav-icon">ϟ</span>Energy</button>
+          <button class="nav-link" data-page="gas"><span class="nav-icon">◌</span>Gas</button>
+          <button class="nav-link" data-page="water"><span class="nav-icon">≈</span>Water</button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Operational Monitoring</span>
+          <button class="nav-link" data-page="cleanliness"><span class="nav-icon">◇</span>Area Cleanliness</button>
+          <button class="nav-link" data-page="maintenance"><span class="nav-icon">⚙</span>Maintenance</button>
+          <button class="nav-link" data-page="compliance"><span class="nav-icon">✓</span>Parameter Compliance</button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Data Management</span>
+          <button class="nav-link" data-page="import"><span class="nav-icon">⇧</span>Import Data</button>
+          <button class="nav-link" data-page="explorer"><span class="nav-icon">▤</span>Data Explorer</button>
+          <button class="nav-link" data-page="export"><span class="nav-icon">⇩</span>Export Data</button>
+          <button class="nav-link" data-page="history"><span class="nav-icon">◷</span>Import History</button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Settings</span>
+          <button class="nav-link" data-page="master"><span class="nav-icon">☷</span>Master Data</button>
+          <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Application Settings</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Utility Monitoring Workspace</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb">
+          <span>UTILITY MONITORING</span>
+          <b>/</b>
+          <strong id="breadcrumbCurrent">Dashboard Utama</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="environment-label"><i></i> DEVELOPMENT</span>
+          <div class="user-chip">
+            <div class="avatar">A</div>
+            <div class="user-copy"><strong>Administrator</strong><span>Admin access</span></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">UTILITY MONITORING SYSTEM</p>
+            <h1 id="pageTitle">Dashboard Utama</h1>
+            <p class="page-description" id="pageDescription">Ringkasan kondisi utility, konsumsi sumber daya, dan kepatuhan parameter.</p>
+          </div>
+          <div class="page-heading-meta">
+            <span class="date-label" id="todayLabel">—</span>
+            <span class="data-status"><i></i> Database connection: belum dihubungkan</span>
+          </div>
+        </div>
+
+        <div id="pageView">
+          <section class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top"><span>Equipment Terdaftar</span><span class="kpi-icon blue">▦</span></div>
+              <div class="kpi-value">—</div><div class="kpi-note">Mengacu pada Master Aset</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span>Parameter Warning</span><span class="kpi-icon amber">!</span></div>
+              <div class="kpi-value">—</div><div class="kpi-note">Menunggu integrasi data aktual</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span>Parameter Critical</span><span class="kpi-icon red">!</span></div>
+              <div class="kpi-value">—</div><div class="kpi-note">Menunggu konfigurasi batas tervalidasi</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span>Data Completeness</span><span class="kpi-icon green">✓</span></div>
+              <div class="kpi-value">—</div><div class="kpi-note">Berdasarkan jadwal input monitoring</div>
+            </article>
+          </section>
+
+          <section class="content-grid overview-grid">
+            <article class="panel panel-wide">
+              <div class="panel-heading">
+                <div><h2>Utility Status Overview</h2><p>Status ringkas peralatan utama</p></div>
+                <span class="panel-tag">LIVE DATA · PENDING</span>
+              </div>
+              <div class="status-table-wrap">
+                <table>
+                  <thead><tr><th>Utility</th><th>Monitoring</th><th>Data Terakhir</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Compressor</td><td>Condition & pressure</td><td>—</td><td><span class="status-pill neutral">Belum terhubung</span></td></tr>
+                    <tr><td>N2 Generator</td><td>Purity & pressure</td><td>—</td><td><span class="status-pill neutral">Belum terhubung</span></td></tr>
+                    <tr><td>Boiler</td><td>Steam & operating data</td><td>—</td><td><span class="status-pill neutral">Belum terhubung</span></td></tr>
+                    <tr><td>WTP</td><td>Water treatment condition</td><td>—</td><td><span class="status-pill neutral">Belum terhubung</span></td></tr>
+                    <tr><td>LVMDP</td><td>Electrical parameters</td><td>—</td><td><span class="status-pill neutral">Belum terhubung</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h2>Parameter Compliance</h2><p>Distribusi status parameter</p></div></div>
+              <div class="empty-chart"><div class="empty-chart-icon">◔</div><strong>Belum ada data compliance</strong><span>Visualisasi muncul setelah data dan batas parameter terhubung.</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h2>Resource Consumption</h2><p>Energy, gas, dan water</p></div></div>
+              <div class="empty-chart"><div class="empty-chart-icon">⌁</div><strong>Belum ada data konsumsi</strong><span>Grafik trend akan ditampilkan setelah integrasi database.</span></div>
+            </article>
+          </section>
+
+          <div class="notice">
+            <span class="notice-icon">i</span>
+            <div><strong>Development mode</strong><p>Ini adalah kerangka UI tahap awal. Angka, status, grafik, dan data operasional belum ditarik dari Supabase. Tidak ada nilai monitoring yang dibuat-buat.</p></div>
+          </div>
+        </div>
+
+        <footer class="app-footer">
+          <span>UTILITY MONITORING SYSTEM</span>
+          <span>PT KOBE BOGA UTAMA · DEVELOPMENT BUILD</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
