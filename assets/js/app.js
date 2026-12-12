@@ -117,7 +117,13 @@ document.getElementById("todayButton").addEventListener("click",()=>{
   try{
    const {data,error}=await client.from("master_aset").select("*").limit(1);
    if(error){
-    console.error("[Supabase] Uji baca master_aset gagal:",error);
+    console.error("[Supabase] Uji baca master_aset gagal:", {
+  message: error.message,
+  code: error.code,
+  details: error.details,
+  hint: error.hint,
+  status: error.status
+});
     setStatus("error","Koneksi/query gagal — periksa RLS dan nama tabel");
     return;
    }
