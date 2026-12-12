@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utility Monitoring | PT Kobe Boga Utama</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">UTILITY MONITORING</div>
+      <div class="brand-subtitle">PT KOBE BOGA UTAMA</div>
+    </div>
+
+    <nav class="navigation">
+      <div class="nav-group">
+        <div class="nav-heading">OVERVIEW</div>
+        <a class="nav-link active" href="#"><span class="nav-icon">▦</span><span>Dashboard Utama</span></a>
+        <a class="nav-link soft" href="#"><span class="nav-icon">⌁</span><span>Utility Performance</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">EQUIPMENT MONITORING</div>
+        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>Compressor</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>N2 Generator</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>Boiler</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>WTP</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>LVMDP</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">RESOURCE MONITORING</div>
+        <a class="nav-link" href="#"><span class="nav-icon">ϟ</span><span>Energy</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">◌</span><span>Gas</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">≈</span><span>Water</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">OPERATIONAL MONITORING</div>
+        <a class="nav-link" href="#"><span class="nav-icon">◇</span><span>Area Cleanliness</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">DATA MANAGEMENT</div>
+        <a class="nav-link" href="#"><span class="nav-icon">⇧</span><span>Import Excel</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">▤</span><span>Data Explorer</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">⇩</span><span>Export Excel</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">◷</span><span>Import History</span></a>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom"><span class="online-dot"></span> Monitoring System Active</div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-status"><span class="online-dot"></span> SYSTEM CONNECTED</div>
+      <div class="notification">♧</div>
+      <div class="profile"><div class="profile-avatar">PM</div><div><b>Administrator</b><small>Maintenance Team</small></div></div>
+    </header>
+
+    <section class="page">
+      <div class="page-heading">
+        <div><div class="eyebrow">EQUIPMENT MONITORING</div><h1>Compressor Monitoring</h1><p>Monitoring kondisi operasional dan performa air compressor.</p></div>
+        <div class="heading-meta"><b>Monitoring Dashboard</b><span>Utility Monitoring System</span></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-title">FILTER MONITORING</div>
+        <label>Periode
+          <select id="periodFilter"><option value="today">Hari Ini</option><option value="yesterday">Kemarin</option><option value="week">Minggu Ini</option><option value="month" selected>Bulan Ini</option><option value="custom">Custom Date Range</option></select>
+        </label>
+        <div class="custom-date hidden" id="customDate">
+          <label>Dari tanggal<input type="date"></label>
+          <label>Sampai tanggal<input type="date"></label>
+        </div>
+        <label>Equipment
+          <select><option>Semua Compressor</option><option>Air Compressor 01 GD.6</option><option>Air Compressor 02 GD.7</option><option>Air Compressor 03 GD.7</option><option>Air Compressor 04 GD.4</option></select>
+        </label>
+        <span class="filter-note">Data berdasarkan pencatatan monitoring</span>
+      </div>
+
+      <div class="section-caption"><div><h2>Equipment Overview</h2><p>Ringkasan kondisi dan parameter utama compressor.</p></div><span class="updated">● DATA STATUS: MENUNGGU INTEGRASI</span></div>
+
+      <section class="kpi-grid">
+        <article class="kpi-card"><div class="kpi-top"><span>Total Records</span><i class="kpi-symbol violet">▤</i></div><strong>—</strong><small>Jumlah data monitoring</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Running Hour</span><i class="kpi-symbol blue">◷</i></div><strong>—</strong><small>Latest valid reading</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>System Pressure</span><i class="kpi-symbol amber">◉</i></div><strong>—</strong><small>Latest valid reading</small></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Abnormal Records</span><i class="kpi-symbol red">!</i></div><strong>—</strong><small>Records requiring attention</small></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel trend-panel">
+          <div class="panel-heading"><div><h3>Pressure &amp; Flow Trend</h3><p>Tren tekanan sistem dan flow rate compressor.</p></div><span class="panel-tag">OPERATIONAL</span></div>
+          <div class="chart-empty"><div class="chart-grid"></div><div class="empty-message"><b>Trend Visualization</b><span>Grafik akan muncul setelah integrasi data.</span></div></div>
+        </section>
+        <section class="panel condition-panel">
+          <div class="panel-heading"><div><h3>Equipment Condition</h3><p>Indikator kondisi berdasarkan pencatatan terakhir.</p></div><span class="panel-tag">CONDITION</span></div>
+          <div class="condition-list">
+            <div class="condition-row"><span class="condition-icon amber">ϟ</span><div><b>Oil Temperature</b><small>Indikator suhu oli</small></div><strong>—</strong></div>
+            <div class="condition-row"><span class="condition-icon orange">▲</span><div><b>Abnormal Noise</b><small>Deteksi bunyi abnormal</small></div><strong>—</strong></div>
+            <div class="condition-row"><span class="condition-icon blue">◉</span><div><b>Oil Leakage</b><small>Indikator kebocoran oli</small></div><strong>—</strong></div>
+            <div class="condition-row"><span class="condition-icon red">!</span><div><b>Alarm</b><small>Status alarm equipment</small></div><strong>—</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="content-grid lower-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Temperature Monitoring</h3><p>Motor temperature dan oil temperature.</p></div><span class="panel-tag">TEMPERATURE</span></div>
+          <div class="chart-empty compact"><div class="chart-grid"></div><div class="empty-message"><b>Temperature Trend</b><span>Grafik menunggu data.</span></div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Running Hour Trend</h3><p>Riwayat jam operasi compressor.</p></div><span class="panel-tag">RUNTIME</span></div>
+          <div class="chart-empty compact"><div class="chart-grid"></div><div class="empty-message"><b>Running Hour Trend</b><span>Grafik menunggu data.</span></div></div>
+        </section>
+      </div>
+
+      <section class="panel records-panel">
+        <div class="panel-heading"><div><h3>Latest Monitoring Records</h3><p>Data pencatatan monitoring terbaru.</p></div><button class="outline-button">View All Records →</button></div>
+        <div class="table-scroll"><table><thead><tr><th>TIMESTAMP</th><th>COMPRESSOR</th><th>MODE</th><th>PRESSURE (BAR)</th><th>FLOW (NM³/H)</th><th>MOTOR TEMP.</th><th>OIL TEMP.</th></tr></thead><tbody><tr><td colspan="7" class="empty-table">Belum ada data yang ditampilkan. Hubungkan Supabase untuk memuat data aktual.</td></tr></tbody></table></div>
+      </section>
+      <footer>UTILITY MONITORING SYSTEM <span>·</span> PT KOBE BOGA UTAMA</footer>
+    </section>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
