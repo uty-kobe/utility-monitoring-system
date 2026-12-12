@@ -1,133 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Utility Monitoring | PT Kobe Boga Utama</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Utility Monitoring System - PT Kobe Boga Utama">
+  <title>Utility Monitoring System | PT Kobe Boga Utama</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-title">UTILITY MONITORING</div>
-      <div class="brand-subtitle">PT KOBE BOGA UTAMA</div>
+  <header class="topbar">
+    <button class="menu-btn" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    <div class="topbar-brand">
+      <h2>Utility Monitoring System</h2>
     </div>
-
-    <nav class="navigation">
-      <div class="nav-group">
-        <div class="nav-heading">OVERVIEW</div>
-        <a class="nav-link active" href="#"><span class="nav-icon">▦</span><span>Dashboard Utama</span></a>
-        <a class="nav-link soft" href="#"><span class="nav-icon">⌁</span><span>Utility Performance</span></a>
+    <div class="topbar-right">
+      <span class="environment"><i></i> DEVELOPMENT</span>
+      <div class="user-chip">
+        <span class="avatar">A</span>
+        <span class="user-meta"><strong>Administrator</strong><small>Admin access</small></span>
       </div>
+    </div>
+  </header>
 
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+    <div class="sidebar-brand">UTILITY MONITORING</div>
+    <div class="sidebar-caption">PT KOBE BOGA UTAMA</div>
+    <nav>
       <div class="nav-group">
-        <div class="nav-heading">EQUIPMENT MONITORING</div>
-        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>Compressor</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>N2 Generator</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>Boiler</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>WTP</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">◉</span><span>LVMDP</span></a>
+        <p class="nav-label">OVERVIEW</p>
+        <button class="nav-link active" data-page="overview"><span>▦</span>Dashboard Utama</button>
       </div>
-
       <div class="nav-group">
-        <div class="nav-heading">RESOURCE MONITORING</div>
-        <a class="nav-link" href="#"><span class="nav-icon">ϟ</span><span>Energy</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">◌</span><span>Gas</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">≈</span><span>Water</span></a>
+        <p class="nav-label">EQUIPMENT MONITORING</p>
+        <button class="nav-link" data-page="compressor"><span>◉</span>Compressor</button>
+        <button class="nav-link" data-page="n2"><span>◉</span>N2 Generator</button>
+        <button class="nav-link" data-page="boiler"><span>◉</span>Boiler</button>
+        <button class="nav-link" data-page="wtp"><span>◉</span>WTP</button>
+        <button class="nav-link" data-page="lvmdp"><span>◉</span>LVMDP</button>
       </div>
-
       <div class="nav-group">
-        <div class="nav-heading">OPERATIONAL MONITORING</div>
-        <a class="nav-link" href="#"><span class="nav-icon">◇</span><span>Area Cleanliness</span></a>
+        <p class="nav-label">RESOURCE MONITORING</p>
+        <button class="nav-link" data-page="energy"><span>ϟ</span>Energy</button>
+        <button class="nav-link" data-page="gas"><span>◌</span>Gas</button>
+        <button class="nav-link" data-page="water"><span>≈</span>Water</button>
       </div>
-
       <div class="nav-group">
-        <div class="nav-heading">DATA MANAGEMENT</div>
-        <a class="nav-link" href="#"><span class="nav-icon">⇧</span><span>Import Excel</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">▤</span><span>Data Explorer</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">⇩</span><span>Export Excel</span></a>
-        <a class="nav-link" href="#"><span class="nav-icon">◷</span><span>Import History</span></a>
+        <p class="nav-label">OPERATIONAL MONITORING</p>
+        <button class="nav-link" data-page="cleanliness"><span>◇</span>Area Cleanliness</button>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">DATA MANAGEMENT</p>
+        <button class="nav-link" data-page="import"><span>⇧</span>Import Excel</button>
+        <button class="nav-link" data-page="explorer"><span>▤</span>Data Explorer</button>
+        <button class="nav-link" data-page="export"><span>⇩</span>Export Excel</button>
+        <button class="nav-link" data-page="history"><span>◷</span>Import History</button>
       </div>
     </nav>
-
-    <div class="sidebar-bottom"><span class="online-dot"></span> Monitoring System Active</div>
+    <div class="sidebar-footer"><i></i> Utility Monitoring Workspace</div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <main class="main-area">
-    <header class="topbar">
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <div class="topbar-spacer"></div>
-      <div class="topbar-status"><span class="online-dot"></span> SYSTEM CONNECTED</div>
-      <div class="notification">♧</div>
-      <div class="profile"><div class="profile-avatar">PM</div><div><b>Administrator</b><small>Maintenance Team</small></div></div>
-    </header>
-
-    <section class="page">
-      <div class="page-heading">
-        <div><div class="eyebrow">EQUIPMENT MONITORING</div><h1>Compressor Monitoring</h1><p>Monitoring kondisi operasional dan performa air compressor.</p></div>
-        <div class="heading-meta"><b>Monitoring Dashboard</b><span>Utility Monitoring System</span></div>
+  <main class="main">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">UTILITY MONITORING / BOJONEGORO</p>
+        <h1 id="pageTitle">Dashboard Utama</h1>
+        <p class="page-description" id="pageDescription">Ringkasan kondisi utility, konsumsi sumber daya, dan kepatuhan parameter.</p>
       </div>
+      <div class="heading-meta">
+        <span class="date-label" id="todayLabel">—</span>
+        <span class="connection-state"><i></i> Database belum dihubungkan</span>
+      </div>
+    </section>
 
-      <div class="toolbar">
-        <div class="toolbar-title">FILTER MONITORING</div>
-        <label>Periode
-          <select id="periodFilter"><option value="today">Hari Ini</option><option value="yesterday">Kemarin</option><option value="week">Minggu Ini</option><option value="month" selected>Bulan Ini</option><option value="custom">Custom Date Range</option></select>
-        </label>
-        <div class="custom-date hidden" id="customDate">
-          <label>Dari tanggal<input type="date"></label>
-          <label>Sampai tanggal<input type="date"></label>
+    <section class="date-filter-bar" aria-label="Filter periode dashboard">
+      <label for="dateFrom">PERIODE</label>
+      <input type="date" id="dateFrom" aria-label="Tanggal mulai">
+      <span class="date-separator">s/d</span>
+      <input type="date" id="dateTo" aria-label="Tanggal akhir">
+      <button class="btn-today" id="todayButton" type="button">Hari ini</button>
+      <span class="filter-info">Rentang default mengikuti Config_Umum: 30 hari.</span>
+    </section>
+
+    <div id="pageView">
+      <div class="overview-section-heading">
+        <div>
+          <h2 class="section-title">UTILITY PERFORMANCE OVERVIEW</h2>
+          <p class="section-subtitle">Ringkasan kondisi utility pada periode yang dipilih.</p>
         </div>
-        <label>Equipment
-          <select><option>Semua Compressor</option><option>Air Compressor 01 GD.6</option><option>Air Compressor 02 GD.7</option><option>Air Compressor 03 GD.7</option><option>Air Compressor 04 GD.4</option></select>
-        </label>
-        <span class="filter-note">Data berdasarkan pencatatan monitoring</span>
+        <span class="period-chip">DEFAULT PERIOD: 30 DAYS</span>
       </div>
 
-      <div class="section-caption"><div><h2>Equipment Overview</h2><p>Ringkasan kondisi dan parameter utama compressor.</p></div><span class="updated">● DATA STATUS: MENUNGGU INTEGRASI</span></div>
-
-      <section class="kpi-grid">
-        <article class="kpi-card"><div class="kpi-top"><span>Total Records</span><i class="kpi-symbol violet">▤</i></div><strong>—</strong><small>Jumlah data monitoring</small></article>
-        <article class="kpi-card"><div class="kpi-top"><span>Running Hour</span><i class="kpi-symbol blue">◷</i></div><strong>—</strong><small>Latest valid reading</small></article>
-        <article class="kpi-card"><div class="kpi-top"><span>System Pressure</span><i class="kpi-symbol amber">◉</i></div><strong>—</strong><small>Latest valid reading</small></article>
-        <article class="kpi-card"><div class="kpi-top"><span>Abnormal Records</span><i class="kpi-symbol red">!</i></div><strong>—</strong><small>Records requiring attention</small></article>
+      <section class="kpi-grid overview-kpis">
+        <article class="card kpi-card">
+          <div class="card-top"><span>Equipment Records</span><b class="kpi-icon indigo">▦</b></div>
+          <strong class="kpi-value" data-kpi="equipment-records">—</strong>
+          <small>Jumlah record equipment pada periode terpilih</small>
+        </article>
+        <article class="card kpi-card">
+          <div class="card-top"><span>Resource Consumption</span><b class="kpi-icon blue">ϟ</b></div>
+          <strong class="kpi-value">—</strong>
+          <small>Energy, Gas, dan Water ditampilkan terpisah</small>
+        </article>
+        <article class="card kpi-card">
+          <div class="card-top"><span>Parameter Compliance</span><b class="kpi-icon amber">!</b></div>
+          <strong class="kpi-value" data-kpi="parameter-compliance">—</strong>
+          <small>Evaluasi berdasarkan batas parameter tervalidasi</small>
+        </article>
+        <article class="card kpi-card">
+          <div class="card-top"><span>Data Freshness</span><b class="kpi-icon green">◷</b></div>
+          <strong class="kpi-value" data-kpi="data-freshness">—</strong>
+          <small>Waktu monitoring terakhir yang tercatat</small>
+        </article>
       </section>
 
-      <div class="content-grid">
-        <section class="panel trend-panel">
-          <div class="panel-heading"><div><h3>Pressure &amp; Flow Trend</h3><p>Tren tekanan sistem dan flow rate compressor.</p></div><span class="panel-tag">OPERATIONAL</span></div>
-          <div class="chart-empty"><div class="chart-grid"></div><div class="empty-message"><b>Trend Visualization</b><span>Grafik akan muncul setelah integrasi data.</span></div></div>
+      <div class="overview-grid-two">
+        <section class="card overview-panel equipment-panel">
+          <div class="panel-heading">
+            <div><h3>Equipment Status Overview</h3><p>Ringkasan update dan kondisi modul utama</p></div>
+            <span class="panel-tag">5 CORE UTILITIES</span>
+          </div>
+          <div class="table-wrap">
+            <table class="overview-table">
+              <thead><tr><th>UTILITY</th><th>MONITORING FOCUS</th><th>LAST UPDATE</th><th>STATUS</th></tr></thead>
+              <tbody>
+                <tr><td><span class="utility-name"><i class="utility-dot compressor"></i>Compressor</span></td><td>Pressure · temperature · alarm</td><td>—</td><td><span class="status neutral">Awaiting data</span></td></tr>
+                <tr><td><span class="utility-name"><i class="utility-dot n2"></i>N2 Generator</span></td><td>Purity · pressure · running status</td><td>—</td><td><span class="status neutral">Awaiting data</span></td></tr>
+                <tr><td><span class="utility-name"><i class="utility-dot boiler"></i>Boiler</span></td><td>Steam · pressure · temperature</td><td>—</td><td><span class="status neutral">Awaiting data</span></td></tr>
+                <tr><td><span class="utility-name"><i class="utility-dot wtp"></i>WTP</span></td><td>TDS · conductivity · RO</td><td>—</td><td><span class="status neutral">Awaiting data</span></td></tr>
+                <tr><td><span class="utility-name"><i class="utility-dot lvmdp"></i>LVMDP</span></td><td>kVA · voltage · current · PF</td><td>—</td><td><span class="status neutral">Awaiting data</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-footnote">Status operasional akan ditentukan dari data terakhir dan batas parameter yang telah dikonfigurasi.</p>
         </section>
-        <section class="panel condition-panel">
-          <div class="panel-heading"><div><h3>Equipment Condition</h3><p>Indikator kondisi berdasarkan pencatatan terakhir.</p></div><span class="panel-tag">CONDITION</span></div>
-          <div class="condition-list">
-            <div class="condition-row"><span class="condition-icon amber">ϟ</span><div><b>Oil Temperature</b><small>Indikator suhu oli</small></div><strong>—</strong></div>
-            <div class="condition-row"><span class="condition-icon orange">▲</span><div><b>Abnormal Noise</b><small>Deteksi bunyi abnormal</small></div><strong>—</strong></div>
-            <div class="condition-row"><span class="condition-icon blue">◉</span><div><b>Oil Leakage</b><small>Indikator kebocoran oli</small></div><strong>—</strong></div>
-            <div class="condition-row"><span class="condition-icon red">!</span><div><b>Alarm</b><small>Status alarm equipment</small></div><strong>—</strong></div>
+
+        <section class="card resource-panel">
+          <div class="panel-heading">
+            <div><h3>Resource Consumption</h3><p>Akumulasi pemakaian pada periode terpilih</p></div>
+            <span class="panel-tag">PERIOD TOTAL</span>
+          </div>
+          <div class="resource-metrics">
+            <div class="resource-metric">
+              <span class="resource-icon energy-icon">ϟ</span>
+              <div class="resource-copy"><span>Energy</span><strong>— <small>kWh</small></strong><em>Σ Pakai WBP + LWBP</em></div>
+            </div>
+            <div class="resource-metric">
+              <span class="resource-icon gas-icon">♨</span>
+              <div class="resource-copy"><span>Gas</span><strong>— <small>m³</small></strong><em>Σ Pakai GD.6&7 + GD.4</em></div>
+            </div>
+            <div class="resource-metric">
+              <span class="resource-icon water-icon">≈</span>
+              <div class="resource-copy"><span>Water</span><strong>— <small>m³</small></strong><em>Σ Total_Pakai</em></div>
+            </div>
+          </div>
+          <p class="panel-footnote">Menggunakan kolom pemakaian (Pakai), bukan penjumlahan counter meter kumulatif.</p>
+        </section>
+      </div>
+
+      <section class="card trend-panel">
+        <div class="panel-heading">
+          <div><h3>Resource Consumption Trend</h3><p>Pergerakan konsumsi harian energy, gas, dan water</p></div>
+          <span class="panel-tag">DAILY TREND</span>
+        </div>
+        <div class="trend-legend">
+          <span><i class="legend-dot energy"></i>Energy (kWh)</span>
+          <span><i class="legend-dot gas"></i>Gas (m³)</span>
+          <span><i class="legend-dot water"></i>Water (m³)</span>
+        </div>
+        <div class="chart-empty-state">
+          <span class="chart-empty-icon">⌁</span>
+          <strong>Consumption trend will appear here</strong>
+          <p>Grafik akan ditampilkan setelah data Supabase terhubung dan agregasi harian tervalidasi.</p>
+        </div>
+      </section>
+
+      <div class="overview-grid-two lower-overview">
+        <section class="card compliance-panel">
+          <div class="panel-heading">
+            <div><h3>Parameter Compliance</h3><p>Distribusi hasil evaluasi parameter</p></div>
+            <span class="panel-tag">LIMIT-BASED</span>
+          </div>
+          <div class="compliance-summary">
+            <div class="compliance-count normal"><strong>—</strong><span>Normal</span></div>
+            <div class="compliance-count warning"><strong>—</strong><span>Warning</span></div>
+            <div class="compliance-count critical"><strong>—</strong><span>Critical</span></div>
+            <div class="compliance-count unclassified"><strong>—</strong><span>Unclassified</span></div>
+          </div>
+          <div class="compliance-bar">
+            <span class="bar-normal"></span><span class="bar-warning"></span><span class="bar-critical"></span><span class="bar-unclassified"></span>
+          </div>
+          <p class="panel-footnote">Parameter tanpa batas warning/critical tidak dihitung sebagai Normal secara otomatis.</p>
+        </section>
+
+        <section class="card activity-panel">
+          <div class="panel-heading">
+            <div><h3>Recent Monitoring Activity</h3><p>Record monitoring terbaru lintas modul</p></div>
+            <span class="panel-tag">LATEST RECORDS</span>
+          </div>
+          <div class="activity-empty">
+            <span class="activity-empty-icon">◷</span>
+            <strong>No monitoring activity loaded</strong>
+            <p>Aktivitas terbaru akan muncul setelah query lintas tabel diaktifkan.</p>
           </div>
         </section>
       </div>
 
-      <div class="content-grid lower-grid">
-        <section class="panel">
-          <div class="panel-heading"><div><h3>Temperature Monitoring</h3><p>Motor temperature dan oil temperature.</p></div><span class="panel-tag">TEMPERATURE</span></div>
-          <div class="chart-empty compact"><div class="chart-grid"></div><div class="empty-message"><b>Temperature Trend</b><span>Grafik menunggu data.</span></div></div>
-        </section>
-        <section class="panel">
-          <div class="panel-heading"><div><h3>Running Hour Trend</h3><p>Riwayat jam operasi compressor.</p></div><span class="panel-tag">RUNTIME</span></div>
-          <div class="chart-empty compact"><div class="chart-grid"></div><div class="empty-message"><b>Running Hour Trend</b><span>Grafik menunggu data.</span></div></div>
-        </section>
-      </div>
+      <div class="development-note"><b>i</b><div><strong>Data connection pending</strong><p>Dashboard ini menggunakan definisi KPI dan kolom sumber dari workbook monitoring. Nilai belum ditampilkan karena tabel monitoring belum diisi dan frontend belum terhubung ke Supabase.</p></div></div>
+    </div>
 
-      <section class="panel records-panel">
-        <div class="panel-heading"><div><h3>Latest Monitoring Records</h3><p>Data pencatatan monitoring terbaru.</p></div><button class="outline-button">View All Records →</button></div>
-        <div class="table-scroll"><table><thead><tr><th>TIMESTAMP</th><th>COMPRESSOR</th><th>MODE</th><th>PRESSURE (BAR)</th><th>FLOW (NM³/H)</th><th>MOTOR TEMP.</th><th>OIL TEMP.</th></tr></thead><tbody><tr><td colspan="7" class="empty-table">Belum ada data yang ditampilkan. Hubungkan Supabase untuk memuat data aktual.</td></tr></tbody></table></div>
-      </section>
-      <footer>UTILITY MONITORING SYSTEM <span>·</span> PT KOBE BOGA UTAMA</footer>
-    </section>
+    <footer class="app-footer"><span>UTILITY MONITORING SYSTEM</span><span>PT KOBE BOGA UTAMA · DEVELOPMENT BUILD</span></footer>
   </main>
-</div>
-<script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
