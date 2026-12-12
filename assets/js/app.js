@@ -115,7 +115,12 @@ document.getElementById("todayButton").addEventListener("click",()=>{
  (async()=>{
   setStatus("checking","Memeriksa akses database...");
   try{
-   const {data,error}=await client.from("master_aset").select("*").limit(1);
+  const {data,error}=await client
+  .from("master_aset")
+  .select("id,kategori,nama_aset,aktif")
+  .eq("aktif", true)
+  .order("id", { ascending: true })
+  .limit(1000);
    if(error){
     console.error("[Supabase] Uji baca master_aset gagal:", {
   message: error.message,
