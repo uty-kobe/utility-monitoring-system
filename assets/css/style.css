@@ -150,3 +150,81 @@ td:first-child{color:#334155;font-weight:700}
 .connection-state[data-state="connected"] i{background:#279b68}
 .connection-state[data-state="error"] i{background:#d64b4b}
 .connection-state[data-state="pending"] i{background:#9aa3b2}
+
+
+/* ------------------------------------------------------------------
+   MASTER DATA - READ ONLY
+------------------------------------------------------------------ */
+
+.master-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.master-kpis {
+  margin-bottom: 0;
+}
+
+.master-table-panel {
+  padding: 22px;
+}
+
+.master-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 14px;
+}
+
+.master-toolbar input,
+.master-toolbar select {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--border-color, #dfe3eb);
+  border-radius: 8px;
+  background: var(--card-bg, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.master-toolbar input {
+  flex: 1 1 240px;
+}
+
+.master-toolbar select {
+  flex: 0 1 210px;
+}
+
+.master-table-info {
+  margin-bottom: 12px;
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+}
+
+.master-data-table {
+  width: 100%;
+}
+
+.master-empty-state {
+  padding: 32px 16px !important;
+  text-align: center;
+  color: var(--text-secondary, #64748b);
+}
+
+@media (max-width: 640px) {
+  .master-table-panel {
+    padding: 15px;
+  }
+
+  .master-toolbar {
+    flex-direction: column;
+  }
+
+  .master-toolbar input,
+  .master-toolbar select,
+  .master-toolbar button {
+    width: 100%;
+  }
+}
+
