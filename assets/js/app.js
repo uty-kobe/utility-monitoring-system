@@ -127,7 +127,7 @@ document.getElementById("todayButton").addEventListener("click",()=>{
     setStatus("error","Koneksi/query gagal — periksa RLS dan nama tabel");
     return;
    }
-   setStatus("connected","Supabase terhubung · master_aset dapat dibaca");
+   setStatus("connected","Supabase connected");
    console.info("[Supabase] Client aktif. Uji baca master_aset berhasil.",{
     sampleRows:data?.length??0
    });
