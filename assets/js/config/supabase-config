@@ -1,1 +1,6 @@
 
+/* Public frontend configuration. Never place service_role/secret keys here. */
+window.UTILITY_SUPABASE_CONFIG = {
+  url: "https://hcbfculojjubdhekwbfr.supabase.co",
+  anonKey: "sb_publishable_qVKV5640dTeliVdc2pp3uQ_JRRCR5is"
+};
