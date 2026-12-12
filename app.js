@@ -26,6 +26,7 @@ const menuButton=document.getElementById("menuToggle");
 const pageTitle=document.getElementById("pageTitle");
 const pageDescription=document.getElementById("pageDescription");
 const pageView=document.getElementById("pageView");
+const overviewMarkup=pageView.innerHTML;
 
 function setSidebar(open){
  sidebar.classList.toggle("open",open);
@@ -35,6 +36,10 @@ function setSidebar(open){
 menuButton.addEventListener("click",()=>setSidebar(!sidebar.classList.contains("open")));
 backdrop.addEventListener("click",()=>setSidebar(false));
 
+function showOverview(){
+ pageView.innerHTML=overviewMarkup;
+}
+
 document.querySelectorAll(".nav-link").forEach(button=>{
  button.addEventListener("click",()=>{
   const key=button.dataset.page;
@@ -43,9 +48,7 @@ document.querySelectorAll(".nav-link").forEach(button=>{
   pageTitle.textContent=item[0];
   pageDescription.textContent=item[1];
   if(key==="overview"){
-   pageView.innerHTML=`
-    <h2 class="section-title">UTILITY PERFORMANCE OVERVIEW</h2>
-    <section class="card placeholder-card"><div><strong>Dashboard Utama</strong><p>Refresh halaman untuk kembali ke ringkasan overview awal.</p></div></section>`;
+   showOverview();
   }else{
    pageView.innerHTML=`
     <h2 class="section-title">${item[0].toUpperCase()}</h2>
@@ -66,7 +69,9 @@ const today=new Date();
 document.getElementById("todayLabel").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(today);
 const from=document.getElementById("dateFrom");
 const to=document.getElementById("dateTo");
-from.value=localDateString(today);
+const defaultStart=new Date(today);
+defaultStart.setDate(defaultStart.getDate()-29);
+from.value=localDateString(defaultStart);
 to.value=localDateString(today);
 document.getElementById("todayButton").addEventListener("click",()=>{
  const value=localDateString(new Date());
