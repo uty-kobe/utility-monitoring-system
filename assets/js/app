@@ -1,0 +1,32 @@
+const sidebar = document.getElementById("sidebar");
+const mainArea = document.querySelector(".main-area");
+const menuToggle = document.getElementById("menuToggle");
+const periodFilter = document.getElementById("periodFilter");
+const customDate = document.getElementById("customDate");
+
+menuToggle.addEventListener("click", () => {
+  if (window.innerWidth <= 760) {
+    sidebar.classList.toggle("mobile-open");
+  } else {
+    sidebar.classList.toggle("collapsed");
+    mainArea.classList.toggle("expanded");
+  }
+});
+
+periodFilter.addEventListener("change", (event) => {
+  customDate.classList.toggle("hidden", event.target.value !== "custom");
+});
+
+document.addEventListener("click", (event) => {
+  if (
+    window.innerWidth <= 760 &&
+    !sidebar.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ) {
+    sidebar.classList.remove("mobile-open");
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760) sidebar.classList.remove("mobile-open");
+});
