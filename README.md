@@ -1,34 +1,28 @@
-# Utility Monitoring System — Stage 3.1
+# Utility Monitoring System — Stage 3.2
 
-Kerangka frontend awal untuk Utility Monitoring System PT Kobe Boga Utama.
+UI/UX refinement based on the supplied CI Dashboard reference.
 
-## Isi project
+## Design changes
+- Fixed translucent topbar with hamburger menu.
+- Off-canvas dark sidebar with grouped navigation.
+- Indigo primary color and soft neutral background.
+- Date range filter bar and Today reset control.
+- Section title accent, KPI cards, status table, chart placeholders.
+- Responsive layout for tablet and mobile.
 
-- `index.html` — struktur halaman utama dan sidebar navigasi.
-- `assets/css/style.css` — styling layout, sidebar, header, KPI cards, tabel, dan responsive layout.
-- `assets/js/app.js` — navigasi antar modul dan interaksi sidebar mobile.
+## Files
+- `index.html`
+- `assets/css/style.css`
+- `assets/js/app.js`
 
-## Cara menjalankan lokal
+## Run locally
+Open `index.html` in a browser.
 
-1. Extract folder project.
-2. Buka `index.html` menggunakan browser.
-3. Untuk workflow pengembangan, buka folder ini menggunakan VS Code.
-4. Tidak ada koneksi Supabase pada tahap ini.
+## GitHub update
+Upload the extracted contents to the root of the existing repository and replace the prior `index.html`, `README.md`, and `assets/css/style.css`, `assets/js/app.js`.
 
-## Cara upload ke GitHub
-
-1. Buka repository `uty-kobe/utility-monitoring-system`.
-2. Upload `index.html`, folder `assets/`, dan `README.md` ke root repository.
-3. Commit perubahan ke branch `main`.
-
-## Aktifkan GitHub Pages
-
-1. Repository → Settings → Pages.
-2. Pada Build and deployment, pilih Deploy from a branch.
-3. Pilih branch `main` dan folder `/ (root)`.
-4. Save.
-5. Tunggu deployment selesai, lalu buka URL GitHub Pages yang ditampilkan GitHub.
-
-## Catatan
-
-Ini masih UI scaffold. Data KPI, grafik, login, filter, import Excel, export Excel, dan koneksi Supabase belum diaktifkan. Jangan memasukkan credential Supabase ke file frontend. Integrasi akan dilakukan pada tahap terpisah setelah struktur UI diverifikasi.
+## Current limitations
+- Date inputs are UI controls only; they do not filter database records yet.
+- No Supabase connection is included.
+- KPI values and chart data remain placeholders until verified data integration.
+- Navigation is scaffolded; detailed module pages are implemented in later stages.
