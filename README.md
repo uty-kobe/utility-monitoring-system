@@ -1,34 +1,41 @@
-# Utility Monitoring System — Stage 3.3 Dashboard Overview
+# Utility Monitoring System — Stage 3.4.1
 
 ## Scope
-Dashboard overview UI based on the actual Utility Monitoring Master workbook.
+Fondasi koneksi frontend ke Supabase. Tahap ini belum mengisi KPI atau membaca seluruh tabel monitoring.
 
-## Overview sections
-1. Executive KPI: active assets, monitoring records, warning observations, critical observations.
-2. Equipment Status: Compressor, N2 Generator, Boiler, WTP, LVMDP.
-3. Resource Consumption: Energy, Gas, Water.
-4. Daily Resource Consumption Trend.
-5. Parameter Compliance: Normal, Warning, Critical, Unclassified.
-6. Recent Monitoring Activity.
+## Perubahan
+- Menambahkan Supabase JS v2 melalui CDN.
+- Menambahkan `assets/js/supabase-config.js` untuk Project URL dan anon/publishable key.
+- Menambahkan uji baca `master_aset` dengan `select("*").limit(1)`.
+- Menampilkan status koneksi/query pada header.
+- Menyimpan client pada `window.utilitySupabase` untuk integrasi tahap berikutnya.
 
-## Source workbook fields used
-- Active assets: `Master_Aset.Aktif`
-- Monitoring records: `Timestamp` / `Tanggal` from monitoring tables.
-- Energy: `Pakai_147_WBP`, `Pakai_147_LWBP`, `Pakai_197_WBP`, `Pakai_197_LWBP`, `Pakai_555_WBP`, `Pakai_555_LWBP`
-- Gas: `Pakai_GD67_m3`, `Pakai_GD4_m3`
-- Water: `Total_Pakai`
-- Compliance thresholds: `Batas_Parameter`
+## Setup
+1. Buka `assets/js/supabase-config.js`.
+2. Ganti `url` dengan Project URL Supabase.
+3. Ganti `anonKey` dengan anon/publishable key.
+4. Simpan dan deploy seluruh folder ke GitHub.
+5. Buka dashboard melalui browser dan periksa status database di header.
 
-## Important calculation notes
-- Resource consumption uses `Pakai` columns, not cumulative meter counters.
-- Meter date attribution must respect `Config_Umum.jam_tutup_hari = 03`.
-- Parameter compliance must only evaluate parameters with configured warning/critical thresholds.
-- A parameter without warning/critical thresholds must not be automatically counted as Normal.
-- Data completeness is intentionally not shown as a KPI until expected monitoring frequency/schedule is defined.
-- Boiler `Steam_Output_Ton` is documented as a daily counter with reset; aggregation logic must be verified before using it as a daily total.
+Contoh konfigurasi:
+- `url`: `https://<project-ref>.supabase.co`
+- `anonKey`: anon/publishable key dari Supabase API settings.
 
-## Current state
-This is a UI stage only. No Supabase connection or live metrics are included. All metric values are placeholders to avoid presenting invented data.
+## Security
+- Jangan pernah memasukkan `service_role` key atau secret key ke frontend.
+- RLS harus aktif dan policy `SELECT` harus sesuai role pengguna.
+- Anon/publishable key memang digunakan pada frontend, tetapi bukan pengganti RLS.
+- Jangan commit password database atau secret key ke GitHub.
 
-## Update
-Replace `index.html`, `assets/css/style.css`, `assets/js/app.js`, and `README.md` in the existing GitHub repository.
+## Cara membaca hasil uji
+- `Supabase terhubung · master_aset dapat dibaca`: client berhasil membuat query dan tabel dapat dibaca dengan key/policy saat ini. Hasil sample boleh kosong jika tabel belum memiliki row.
+- `Konfigurasi Supabase belum diisi`: placeholder masih ada.
+- `Supabase JS gagal dimuat`: SDK CDN tidak termuat, periksa koneksi internet/CDN.
+- `Koneksi/query gagal`: query tabel gagal. Periksa detail error pada Developer Tools > Console, nama tabel, key, dan policy RLS.
+
+## Batasan tahap ini
+- Belum ada login/logout UI.
+- Belum ada query KPI atau agregasi monitoring.
+- Belum ada penulisan data.
+- Belum ada validasi mapping seluruh kolom workbook ke schema Supabase.
+- Status hijau menandakan uji baca `master_aset` berhasil, bukan berarti semua tabel sudah tervalidasi.

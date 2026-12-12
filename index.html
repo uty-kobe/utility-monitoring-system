@@ -77,7 +77,7 @@
       </div>
       <div class="heading-meta">
         <span class="date-label" id="todayLabel">—</span>
-        <span class="connection-state"><i></i> Database belum dihubungkan</span>
+        <span class="connection-state" id="databaseStatus" data-state="pending" role="status" aria-live="polite"><i></i> Menyiapkan koneksi database</span>
       </div>
     </section>
 
@@ -219,6 +219,10 @@
 
     <footer class="app-footer"><span>UTILITY MONITORING SYSTEM</span><span>PT KOBE BOGA UTAMA · DEVELOPMENT BUILD</span></footer>
   </main>
+  <!-- Supabase JS v2: client-side SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Public project URL and publishable/anon key; never place service_role here. -->
+  <script src="assets/js/supabase-config.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

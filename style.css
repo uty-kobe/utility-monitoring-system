@@ -143,3 +143,10 @@ td:first-child{color:#334155;font-weight:700}
 .activity-empty-icon{font-size:25px;color:#a5b4c8;margin-bottom:8px}
 @media(max-width:1050px){.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-grid-two{grid-template-columns:1fr}.lower-overview{grid-template-columns:1fr}}
 @media(max-width:650px){.overview-section-heading{align-items:flex-start;flex-direction:column}.period-chip{margin-left:13px}.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.compliance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-panel,.resource-panel,.trend-panel,.compliance-panel,.activity-panel{padding:13px}}
+
+
+/* Stage 3.4.1 — database connection indicator */
+.connection-state[data-state="checking"] i{background:#d69e36}
+.connection-state[data-state="connected"] i{background:#279b68}
+.connection-state[data-state="error"] i{background:#d64b4b}
+.connection-state[data-state="pending"] i{background:#9aa3b2}

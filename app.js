@@ -78,3 +78,56 @@ document.getElementById("todayButton").addEventListener("click",()=>{
  from.value=value;
  to.value=value;
 });
+
+
+// -----------------------------------------------------------------------------
+// STAGE 3.4.1 — Supabase connection foundation
+// This verifies that the browser client can read master_aset under current RLS.
+// It intentionally does not populate KPI values yet.
+(function initializeSupabaseConnection(){
+ const statusElement=document.getElementById("databaseStatus");
+ const config=window.UTILITY_SUPABASE_CONFIG||{};
+ const setStatus=(state,message)=>{
+  if(!statusElement) return;
+  statusElement.dataset.state=state;
+  statusElement.innerHTML=`<i></i> ${message}`;
+ };
+ const isConfigured=
+  typeof config.url==="string" &&
+  /^https:\/\/[a-zA-Z0-9-]+\.supabase\.co$/.test(config.url) &&
+  typeof config.anonKey==="string" &&
+  config.anonKey.length>20 &&
+  !config.anonKey.includes("YOUR_SUPABASE");
+
+ if(!isConfigured){
+  setStatus("pending","Konfigurasi Supabase belum diisi");
+  return;
+ }
+ if(!window.supabase || typeof window.supabase.createClient!=="function"){
+  setStatus("error","Supabase JS gagal dimuat");
+  console.error("[Supabase] SDK tidak tersedia. Periksa koneksi internet/CDN.");
+  return;
+ }
+
+ const client=window.supabase.createClient(config.url,config.anonKey);
+ window.utilitySupabase=client;
+
+ (async()=>{
+  setStatus("checking","Memeriksa akses database...");
+  try{
+   const {data,error}=await client.from("master_aset").select("*").limit(1);
+   if(error){
+    console.error("[Supabase] Uji baca master_aset gagal:",error);
+    setStatus("error","Koneksi/query gagal — periksa RLS dan nama tabel");
+    return;
+   }
+   setStatus("connected","Supabase terhubung · master_aset dapat dibaca");
+   console.info("[Supabase] Client aktif. Uji baca master_aset berhasil.",{
+    sampleRows:data?.length??0
+   });
+  }catch(error){
+   console.error("[Supabase] Kesalahan saat menguji koneksi:",error);
+   setStatus("error","Tidak dapat menguji akses database");
+  }
+ })();
+})();
